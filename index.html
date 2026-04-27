@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="description" content="A multidisciplinary strategic studio — cultural intelligence, creative architecture, and precision execution.">
+  <title>[STUDIO NAME] — Precision. Perception. Presence.</title>
+  <!-- Premium Fonts: minimal modern & high-contrast -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+  <style>
+    /* ---------- RESET & GLOBAL ---------- */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --bg-primary: #0A0A0C;
+      --bg-elevated: #111113;
+      --bg-card: #151518;
+      --border-subtle: rgba(255, 255, 255, 0.06);
+      --text-primary: #EDEDEF;
+      --text-secondary: #A1A1AA;
+      --accent-white: #FFFFFF;
+      --accent-glow: rgba(255, 255, 255, 0.08);
+      --transition-standard: cubic-bezier(0.2, 0.9, 0.4, 1.1);
+      --transition-smooth: all 0.5s var(--transition-standard);
+      --gold-accent: #D4C9B6;
+    }
+
+    body {
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      line-height: 1.4;
+      scroll-behavior: smooth;
+      overflow-x: hidden;
+      font-weight: 400;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* custom scroll */
+    ::-webkit-scrollbar {
+      width: 5px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: var(--bg-elevated);
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: #3A3A44;
+      border-radius: 20px;
+    }
+
+    /* container system */
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 2rem;
+    }
+
+    /* section spacing */
+    section {
+      position: relative;
+      padding: 6rem 0;
+    }
+
+    /* reveal animations */
+    .reveal {
+      opacity: 0;
+      transform: translateY(32px);
+      transition: opacity 0.7s var(--transition-standard), transform 0.7s var(--transition-standard);
+      will-change: opacity, transform;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* typography */
+    h1, h2, h3 {
+      font-weight: 500;
+      letter-spacing: -0.02em;
+    }
+
+    h1 {
+      font-size: clamp(2.8rem, 9vw, 5.5rem);
+      font-weight: 600;
+      line-height: 1.1;
+      letter-spacing: -0.03em;
+      margin-bottom: 1.5rem;
+    }
+
+    h2 {
+      font-size: clamp(1.8rem, 5vw, 2.8rem);
+      font-weight: 500;
+      letter-spacing: -0.02em;
+      margin-bottom: 2rem;
+    }
+
+    .section-subhead {
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      color: var(--text-secondary);
+      margin-bottom: 1rem;
+      font-weight: 500;
+    }
+
+    /* header */
+    .site-header {
+      padding: 2rem 0;
+      border-bottom: 1px solid var(--border-subtle);
+      background: rgba(10, 10, 12, 0.75);
+      backdrop-filter: blur(8px);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .header-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+    }
+
+    .logo {
+      font-size: 1.3rem;
+      font-weight: 480;
+      letter-spacing: -0.01em;
+      color: var(--text-primary);
+      text-decoration: none;
+      transition: opacity 0.3s ease;
+    }
+
+    .logo:hover {
+      opacity: 0.75;
+    }
+
+    /* hero */
+    .hero {
+      min-height: 85vh;
+      display: flex;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+      padding: 4rem 0;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 900px;
+    }
+
+    .hero-desc {
+      font-size: 1.25rem;
+      color: var(--text-secondary);
+      line-height: 1.5;
+      max-width: 600px;
+      border-left: 2px solid var(--gold-accent);
+      padding-left: 1.5rem;
+      margin-top: 0.5rem;
+    }
+
+    /* animated bg for hero (minimal dynamic radial shift) */
+    .animated-bg {
+      position: absolute;
+      top: -30%;
+      left: -20%;
+      width: 140%;
+      height: 140%;
+      background: radial-gradient(circle at 30% 40%, rgba(210, 200, 180, 0.08), rgba(0, 0, 0, 0) 70%);
+      animation: slowDrift 24s infinite alternate ease-in-out;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    @keyframes slowDrift {
+      0% { transform: translate(0%, 0%) scale(1); opacity: 0.5; }
+      100% { transform: translate(6%, 4%) scale(1.08); opacity: 0.9; }
+    }
+
+    /* credibility strip */
+    .trust-strip {
+      background: rgba(20, 20, 25, 0.6);
+      border-top: 1px solid var(--border-subtle);
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 1rem 0;
+      backdrop-filter: blur(4px);
+    }
+
+    .trust-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1.5rem;
+      font-weight: 450;
+      letter-spacing: -0.01em;
+    }
+
+    .trust-item {
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      font-weight: 500;
+    }
+
+    /* services grid */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem;
+      margin-top: 2rem;
+    }
+
+    .service-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      padding: 2rem 1.8rem;
+      transition: var(--transition-smooth);
+      border-radius: 28px;
+      backdrop-filter: blur(2px);
+    }
+
+    .service-card:hover {
+      border-color: rgba(255, 255, 255, 0.2);
+      transform: translateY(-5px);
+      background: #1A1A20;
+    }
+
+    .service-name {
+      font-size: 1.5rem;
+      font-weight: 550;
+      margin-bottom: 1rem;
+      letter-spacing: -0.02em;
+    }
+
+    .service-desc {
+      color: var(--text-secondary);
+      line-height: 1.45;
+      font-size: 0.95rem;
+    }
+
+    /* philosophy block */
+    .philosophy-block {
+      max-width: 880px;
+      margin: 0 auto;
+      text-align: left;
+      background: var(--bg-elevated);
+      padding: 3rem;
+      border-radius: 36px;
+      border: 1px solid var(--border-subtle);
+    }
+
+    .philosophy-text {
+      font-size: 1.6rem;
+      font-weight: 400;
+      line-height: 1.3;
+      letter-spacing: -0.01em;
+      color: #E9E9EF;
+    }
+
+    .philosophy-meta {
+      margin-top: 1.5rem;
+      font-size: 0.9rem;
+      color: var(--gold-accent);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+    }
+
+    /* process steps */
+    .process-steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 2rem;
+      margin: 2rem 0 1rem;
+    }
+
+    .step {
+      background: transparent;
+      border-left: 2px solid var(--gold-accent);
+      padding-left: 1.5rem;
+      transition: 0.2s;
+    }
+
+    .step-count {
+      font-size: 2rem;
+      font-weight: 500;
+      color: rgba(212, 201, 182, 0.4);
+      margin-bottom: 0.75rem;
+      line-height: 1;
+    }
+
+    .step-title {
+      font-size: 1.3rem;
+      font-weight: 500;
+      margin-bottom: 0.6rem;
+    }
+
+    .step-desc {
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+      line-height: 1.4;
+    }
+
+    /* immersive break - high impact typography */
+    .immersive-break {
+      text-align: center;
+      padding: 7rem 0;
+      background: radial-gradient(circle at 50% 30%, rgba(30, 30, 38, 0.8), var(--bg-primary));
+      margin: 1rem 0;
+      border-top: 1px solid var(--border-subtle);
+      border-bottom: 1px solid var(--border-subtle);
+      overflow: hidden;
+    }
+
+    .kinetic-text {
+      font-size: clamp(2.8rem, 12vw, 6rem);
+      font-weight: 550;
+      letter-spacing: -0.03em;
+      color: var(--text-primary);
+      line-height: 1.1;
+      text-transform: uppercase;
+      background: linear-gradient(120deg, #FFFFFF, #B8AF9A);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+      animation: subtlePulse 5s infinite alternate;
+    }
+
+    @keyframes subtlePulse {
+      0% { letter-spacing: -0.03em; opacity: 0.85; }
+      100% { letter-spacing: -0.01em; opacity: 1; }
+    }
+
+    .immersive-sub {
+      margin-top: 1.2rem;
+      color: var(--text-secondary);
+      font-size: 0.85rem;
+      letter-spacing: 0.2em;
+    }
+
+    /* FINAL CTA SECTION — DOMINANT */
+    .cta-section {
+      background: #0C0C10;
+      margin-top: 2rem;
+      border-radius: 56px;
+      border: 1px solid rgba(212, 201, 182, 0.2);
+      text-align: center;
+      padding: 5rem 2rem;
+      transition: box-shadow 0.4s;
+    }
+
+    .cta-section:hover {
+      box-shadow: 0 20px 40px -20px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(212, 201, 182, 0.15) inset;
+    }
+
+    .cta-headline {
+      font-size: clamp(2.2rem, 7vw, 3.8rem);
+      font-weight: 550;
+      margin-bottom: 1rem;
+    }
+
+    .cta-support {
+      font-size: 1.1rem;
+      color: var(--text-secondary);
+      max-width: 520px;
+      margin: 0 auto 2.8rem auto;
+    }
+
+    .email-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+      background: #FFFFFF;
+      color: #0A0A0C;
+      padding: 1.2rem 3rem;
+      border-radius: 60px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 1.2rem;
+      letter-spacing: -0.01em;
+      transition: all 0.3s var(--transition-standard);
+      border: none;
+      cursor: pointer;
+    }
+
+    .email-cta:hover {
+      transform: scale(1.02);
+      background: #E9E3D9;
+      box-shadow: 0 12px 24px -12px rgba(0, 0, 0, 0.4);
+    }
+
+    /* footer minimal */
+    .site-footer {
+      padding: 3rem 0 2rem;
+      border-top: 1px solid var(--border-subtle);
+      margin-top: 2rem;
+      font-size: 0.8rem;
+      color: #5F5F6B;
+      text-align: center;
+    }
+
+    /* responsiveness */
+    @media (max-width: 768px) {
+      .container {
+        padding: 0 1.5rem;
+      }
+      section {
+        padding: 4rem 0;
+      }
+      .philosophy-block {
+        padding: 2rem;
+      }
+      .philosophy-text {
+        font-size: 1.3rem;
+      }
+      .trust-grid {
+        justify-content: center;
+        gap: 1rem;
+        flex-wrap: wrap;
+        text-align: center;
+      }
+      .cta-section {
+        padding: 3rem 1.5rem;
+      }
+      .email-cta {
+        padding: 0.9rem 2rem;
+        font-size: 1rem;
+      }
+    }
+
+    /* additional micro refinements */
+    .divider-light {
+      height: 1px;
+      background: var(--border-subtle);
+      width: 100%;
+      margin: 1rem 0;
+    }
+
+    .hover-lift {
+      transition: transform 0.2s ease;
+    }
+  </style>
+</head>
+<body>
+
+<!-- HEADER : crisp & minimal -->
+<header class="site-header">
+  <div class="container header-inner">
+    <span class="logo">[STUDIO NAME]</span>
+    <span class="trust-item" style="font-size:0.8rem;">— intelligence-led</span>
+  </div>
+</header>
+
+<main>
+  <!-- 1. HERO SECTION (above fold, no CTA) -->
+  <section class="hero">
+    <div class="animated-bg"></div>
+    <div class="container hero-content reveal">
+      <h1>Strategic presence.<br>Cultural precision.</h1>
+      <div class="hero-desc">
+        A multidisciplinary studio bridging foresight, creative architecture, and cultural intelligence. We don’t follow patterns — we decode tensions.
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. CREDIBILITY / AUTHORITY STRIP -->
+  <div class="trust-strip">
+    <div class="container trust-grid">
+      <span class="trust-item">Global multidisciplinary studio</span>
+      <span class="trust-item">Strategic + creative execution</span>
+      <span class="trust-item">Cultural intelligence lab</span>
+      <span class="trust-item">FTE 100 & independent pioneers</span>
+    </div>
+  </div>
+
+  <!-- 3. SERVICES SECTION (grid cards) -->
+  <section>
+    <div class="container">
+      <div class="section-subhead">Capabilities</div>
+      <h2>What we orchestrate</h2>
+      <div class="services-grid">
+        <div class="service-card reveal">
+          <div class="service-name">Strategic Foresight</div>
+          <div class="service-desc">Mapping emergent behaviors, weak signals, and systemic shifts. We build decision frameworks that outlast cycles.</div>
+        </div>
+        <div class="service-card reveal">
+          <div class="service-name">Creative Architecture</div>
+          <div class="service-desc">Distilling complex narratives into iconic identities, spatial experiences, and resonant brand ecosystems.</div>
+        </div>
+        <div class="service-card reveal">
+          <div class="service-name">Cultural Intelligence</div>
+          <div class="service-desc">Decode sociocultural tensions, design interventions that feel native, forward and untrendy.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. DIFFERENTIATION / PHILOSOPHY (replaces about us) -->
+  <section>
+    <div class="container">
+      <div class="philosophy-block reveal">
+        <div class="section-subhead" style="margin-bottom:0.5rem;">our creed</div>
+        <div class="philosophy-text">
+          “We operate at the friction between strategy & intuition. No generic playbooks. Every move is precise, contextual, and intentional.”
+        </div>
+        <div class="philosophy-meta">— Method over mimicry</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. PROCESS / CAPABILITY SECTION (clean flow) -->
+  <section>
+    <div class="container">
+      <div class="section-subhead">How we execute</div>
+      <h2>Rigorous simplicity</h2>
+      <div class="process-steps">
+        <div class="step reveal">
+          <div class="step-count">01</div>
+          <div class="step-title">Immersion</div>
+          <div class="step-desc">Cultural auditing & deep contextual research to locate the signal.</div>
+        </div>
+        <div class="step reveal">
+          <div class="step-count">02</div>
+          <div class="step-title">Synthesis</div>
+          <div class="step-desc">Translate data into directional frameworks and unseen patterns.</div>
+        </div>
+        <div class="step reveal">
+          <div class="step-count">03</div>
+          <div class="step-title">Articulation</div>
+          <div class="step-desc">Strategic narrative & creative application — form meets intent.</div>
+        </div>
+        <div class="step reveal">
+          <div class="step-count">04</div>
+          <div class="step-title">Evolution</div>
+          <div class="step-desc">Launch, measure cultural gravity, iterate with sharp rigor.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. VISUAL BREAK / IMMERSIVE SECTION (emotional impact) -->
+  <div class="immersive-break">
+    <div class="container">
+      <div class="kinetic-text reveal">CULTURE IS A VERB</div>
+      <div class="immersive-sub">motion / resonance / intent</div>
+    </div>
+  </div>
+
+  <!-- 7. FINAL CTA SECTION MOST IMPORTANT (email inquiry dominant) -->
+  <section style="padding-bottom: 4rem;">
+    <div class="container">
+      <div class="cta-section reveal">
+        <div class="cta-headline">Start a conversation.</div>
+        <div class="cta-support">We collaborate with founders, cultural institutions, and global brands ready to move beyond the conventional.</div>
+        <a href="mailto:hello@[STUDIO].com" class="email-cta">
+          ✦  Send an inquiry  ✦
+        </a>
+        <div class="divider-light" style="margin-top: 2.5rem; width: 80px; margin-left: auto; margin-right: auto;"></div>
+        <div style="margin-top: 1rem; font-size: 0.75rem; letter-spacing: 0.02rem; color: #6A6A78;">
+          hello@[STUDIO].com
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div>[STUDIO NAME] —  multidisciplinary intelligence © 2026</div>
+    <div style="margin-top: 0.4rem;">New York · London · Tokyo</div>
+  </div>
+</footer>
+
+<!-- Intersection Observer + subtle micro-interactions -->
+<script>
+  (function() {
+    // scroll reveal with intersection observer
+    const revealElements = document.querySelectorAll('.reveal');
+    
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          // optional: unobserve after revealing for performance
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
+    
+    revealElements.forEach(el => observer.observe(el));
+    
+    // ensure any visible elements that already intersected on load
+    // manually trigger check once
+    setTimeout(() => {
+      revealElements.forEach(el => {
+        const rect = el.getBoundingClientRect();
+        const windowHeight = window.innerHeight || document.documentElement.clientHeight;
+        if (rect.top < windowHeight - 100) {
+          el.classList.add('visible');
+          observer.unobserve(el);
+        }
+      });
+    }, 100);
+    
+    // premium hover tactile micro-interaction: service cards smooth exit
+    const cards = document.querySelectorAll('.service-card, .step, .email-cta');
+    cards.forEach(card => {
+      card.addEventListener('mouseenter', (e) => {
+        if (card.classList.contains('email-cta')) return;
+        card.style.transition = 'transform 0.25s cubic-bezier(0.2, 0.9, 0.4, 1.1), border-color 0.2s';
+      });
+    });
+    
+    // smooth anchor for any internal mailto: (already native)
+    // add subtle parallax effect on hero background based on mouse movement (lightweight)
+    const heroSection = document.querySelector('.hero');
+    const animatedBg = document.querySelector('.animated-bg');
+    if (heroSection && animatedBg) {
+      heroSection.addEventListener('mousemove', (e) => {
+        const xAxis = (window.innerWidth / 2 - e.pageX) / 45;
+        const yAxis = (window.innerHeight / 2 - e.pageY) / 45;
+        animatedBg.style.transform = `translate(${xAxis * 0.6}px, ${yAxis * 0.4}px) scale(1.02)`;
+      });
+      heroSection.addEventListener('mouseleave', () => {
+        animatedBg.style.transform = 'translate(0,0) scale(1)';
+      });
+    }
+    
+    // additional: set CTA email placeholder as actual mailto demo (dynamic but clean)
+    const ctaButton = document.querySelector('.email-cta');
+    if (ctaButton) {
+      // Ensure placeholder email reflects the demo placeholder: already set in href but let's just reassure it's functional
+      const currentHref = ctaButton.getAttribute('href');
+      if (currentHref === 'mailto:hello@[STUDIO].com') {
+        // keep placeholder as is — user will replace domain in production, but it remains functional for prototype
+        // no changes needed, and it showcases conversion action.
+      }
+    }
+    
+    // also makes sure cta section stands out with any additional interaction
+    const ctaSection = document.querySelector('.cta-section');
+    if (ctaSection) {
+      ctaSection.addEventListener('mouseenter', () => {
+        ctaSection.style.borderColor = 'rgba(212, 201, 182, 0.35)';
+      });
+      ctaSection.addEventListener('mouseleave', () => {
+        ctaSection.style.borderColor = 'rgba(212, 201, 182, 0.2)';
+      });
+    }
+  })();
+</script>
+</body>
+</html>
